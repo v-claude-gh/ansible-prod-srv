@@ -209,7 +209,7 @@ Once the services VLAN is up, set `services_address`, and `ssh_listen_address` t
 A mini PC (Intel N100, 32 GB) that runs Ollama for Paperless. It stores no documents (their text only passes through its memory) and has nothing to back up: the models can be downloaded again. So, unlike prod-srv-01, its disk is **not encrypted** and it may reboot by itself after an update.
 
 1. **Firmware**: *Restore on AC power loss → Power On*, and check that it sees the 32 GB (one pass of memtest86+ is worth it).
-2. **Debian 13** as in step 1, but with guided partitioning **without encryption**, and the static address `10.123.15.11/24` on the AI VLAN (gateway and DNS: OPNsense, `10.123.15.254`). Then `ssh-copy-id v@10.123.15.11`.
+2. **Debian 13** as in step 1, but with guided partitioning **without encryption**, and the static address `10.123.15.11/24` on the AI VLAN (gateway and DNS: OPNsense, `10.123.15.254`). On the laptop, add `10.123.15.11 ai-srv-01` to the `Host` line of the YubiKey block in `~/.ssh/config` (maintenance guide, "SSH with the YubiKey"), or GNOME's agent answers `agent refused operation`. Then `ssh-copy-id -i ~/.ssh/id_ed25519_sk.pub v@10.123.15.11` (it asks for the password set during the installation; the first playbook run installs every key in `admin_ssh_keys`).
 3. **Vault**: `cp inventory/group_vars/ai_servers/vault.yml.example inventory/group_vars/ai_servers/vault.yml`, put in the same Telegram token and chat ID as prod-srv-01, and `ansible-vault encrypt` it with the same vault password, so one `--ask-vault-pass` opens both.
 4. **OPNsense**, on the AI VLAN:
    - from the laptop (or the management network) to `10.123.15.11` port 22;
