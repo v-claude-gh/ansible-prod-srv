@@ -291,7 +291,7 @@ Add the `.pub` line to `admin_ssh_keys` as in [Add or remove an SSH key](#add-or
 1. `sudo dnf install openssh-askpass`. Ansible runs `ssh` without a terminal, so the PIN is asked in a window (`/usr/libexec/openssh/ssh-askpass`) and the touch in a notification. Without it the run fails with `exec(/usr/libexec/openssh/ssh-askpass): No such file or directory`.
 2. In `~/.ssh/config`, so that `ssh` asks for the PIN itself instead of GNOME's agent (`gcr-ssh-agent` loads every key in `~/.ssh` by itself and cannot ask a FIDO2 PIN: `agent refused operation`):
    ```
-   Host <management IP> prod-srv-01 10.123.15.11 ai-srv-01
+   Host <management IP> prod-srv-01
        IdentityAgent none
        IdentitiesOnly yes
        IdentityFile ~/.ssh/id_ed25519_sk
