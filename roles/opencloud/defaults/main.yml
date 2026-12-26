@@ -3,7 +3,7 @@
 # calls rolling "the wrong choice for production". Pinned by tag and digest:
 # an update is a change in this file (Renovate), applied with
 # --tags update-containers.
-opencloud_image: "docker.io/opencloudeu/opencloud:7.2.7@sha256:dee2b0d19e8dfba926967710eead81e306a943213a5e2a405f2fbfb6cb8781d3"
+opencloud_image: "docker.io/opencloudeu/opencloud:9.1.2@sha256:f0ca354de614f4196ce67e9a2bd896baf3b08e77fe5794ba3c7905b056cf0d66"
 
 docker_user: "svc-docker"
 opencloud_dir: /srv/docker/app/opencloud
